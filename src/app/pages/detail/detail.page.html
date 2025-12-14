@@ -1,0 +1,62 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Detail page</ion-title>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/"></ion-back-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+
+    @if(!data){
+      @if(!userData){
+        <ion-item>
+          <ion-badge slot="start">{{id}}</ion-badge>
+          <ion-label>{{name}} </ion-label>
+        </ion-item>
+      }
+      @else {
+        <ion-list-header>
+          <ion-label>User</ion-label>
+        </ion-list-header>
+        <ion-item>
+          <ion-badge slot="start">{{userData.user.id}}</ion-badge>
+          <ion-label>
+            <h3>
+              {{userData.user.name}}
+            </h3>
+            <p></p>
+          </ion-label>
+        </ion-item>
+        <ion-list-header>
+          <ion-label>Orders</ion-label>
+        </ion-list-header>
+        @for (order of userData.orders; track order.orderId) {
+          <ion-item>
+            <ion-label>
+              <h3>{{order.orderId}}</h3>
+              <p>{{order.date}}</p>
+              <p>{{order.total}}</p>
+            </ion-label>
+          </ion-item>
+        }
+        <ion-list-header>
+          <ion-label>Preferences</ion-label>
+        </ion-list-header>
+        <ion-item>
+          <ion-label>
+            <p>{{userData.preferences.currency}}</p>
+            <p>{{userData.preferences.language}}</p>
+          </ion-label>
+        </ion-item>
+      }
+    }
+    @else{
+      <ion-item>
+        <ion-badge slot="start">{{data.id}}</ion-badge>
+        <ion-label>{{data.name}}</ion-label>
+      </ion-item>
+    }
+
+</ion-content>

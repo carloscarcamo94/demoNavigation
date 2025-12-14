@@ -1,0 +1,24 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Página maestra</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-button size="large" (click)="routerParameters()" color="secondary" expand="block" mode="ios">
+    Router parameters
+    <ion-icon slot="end" name="thumbs-up-outline"></ion-icon>
+  </ion-button>
+  <ion-button size="large" (click)="queryParams()" color="secondary" expand="block" mode="ios">
+    Query Params
+    <ion-icon slot="end" name="thumbs-up-outline"></ion-icon>
+  </ion-button>
+  <ion-button size="large" (click)="sharedService()" color="secondary" expand="block" mode="ios">
+    Shared service
+    <ion-icon slot="end" name="thumbs-up-outline"></ion-icon>
+  </ion-button>
+  <ion-button size="large" (click)="localStorage()" color="secondary" expand="block" mode="ios">
+    Local storage
+    <ion-icon slot="end" name="thumbs-up-outline"></ion-icon>
+  </ion-button>
+</ion-content>
